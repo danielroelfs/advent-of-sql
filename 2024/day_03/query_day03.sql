@@ -1,7 +1,7 @@
 -- noqa: disable=LT05
 WITH parsed_menu AS (
     SELECT
-        (XPATH('//food_item_id/text()', menu_data))::text [] AS array_food_item,
+        (XPATH('//food_item_id/text()', menu_data))::text[] AS array_food_item,
         CASE
             WHEN ARRAY_LENGTH(XPATH('//total_present/text()', menu_data), 1) > 0
                 THEN (XPATH('//total_present/text()', menu_data))[1]::text::integer

@@ -12,6 +12,7 @@ website:
     left:
       - 2024.qmd
       - 2025.qmd
+      - 2026.qmd
       - about.qmd
 
 highlight-style: a11y-dark

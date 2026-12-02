@@ -1,0 +1,297 @@
+---
+title: "2026"
+execute:
+  message: false
+  warning: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(DBI)
+library(tictoc)
+
+xaringanExtra::use_panelset()
+```
+
+```{r}
+#| label: index-table
+#| echo: false
+
+challenge_done <- fs::dir_ls("./2026/", recurse = TRUE) |>
+  str_subset("query") |>
+  str_extract("(?<=query_day)(.*)(?=.sql)") |>
+  as.numeric()
+
+not_done <- setdiff(seq(24), challenge_done)
+
+htmltools::tags$style(
+  str_c(collapse = "\n",
+    c(
+      glue::glue(
+        "#panelset_001_day-[challenge_done] {color: #409327 !important;}",
+        .open = "[", .close = "]"
+      ),
+      glue::glue(
+        "#panelset_001_day-[not_done] {color: #D63131 !important;}",
+        .open = "[", .close = "]"
+      )
+    )
+  )
+)
+```
+
+```{r}
+#| label: connect-db
+#| echo: false
+
+con <- DBI::dbConnect(RSQLite::SQLite(),
+    dbname="2026/advent_of_sql_2026.sqlite",
+)
+
+knitr::opts_chunk$set(connection = "con")
+```
+
+:::: {.panelset}
+
+::: {.panel}
+
+# Day 1 {.panel-name}
+
+```{bash}
+#| label: input-day01
+#| echo: false
+#| results: false
+
+sqlite3 ./2026/advent_of_sql_2026.sqlite < ./2026/day_01/input_day01.sql
+```
+
+**Day 1**
+
+```{r, code=readLines("./2026/day_01/query_day01.sql")}
+#| label: code-day01
+#| eval: false
+```
+
+```{r}
+#| label: day01
+#| echo: false
+#| cache: true
+
+tic()
+print(dbGetQuery(con, statement = read_file("./2026/day_01/query_day01.sql")))
+toc()
+```
+
+:::
+
+::: {.panel}
+
+# Day 2 {.panel-name}
+
+**Day 2**
+
+```{bash}
+#| label: input-day02
+#| echo: false
+#| results: false
+
+sqlite3 ./2026/advent_of_sql_2026.sqlite < ./2026/day_02/input_day02.sql
+```
+
+```{r, code=readLines("./2026/day_02/query_day02.sql")}
+#| label: code-day02
+#| eval: false
+```
+
+```{r}
+#| label: day02
+#| echo: false
+#| cache: true
+
+tic()
+print(dbGetQuery(con, statement = read_file("./2026/day_02/query_day02.sql")))
+toc()
+```
+
+:::
+
+::: {.panel}
+
+# Day 3 {.panel-name}
+
+**Day 3**
+
+:::
+
+::: {.panel}
+
+# Day 4 {.panel-name}
+
+**Day 4**
+
+:::
+
+::: {.panel}
+
+# Day 5 {.panel-name}
+
+**Day 5**
+
+:::
+
+::: {.panel}
+
+# Day 6 {.panel-name}
+
+**Day 6**
+
+:::
+
+::: {.panel}
+
+# Day 7 {.panel-name}
+
+**Day 7**
+
+:::
+
+::: {.panel}
+
+# Day 8 {.panel-name}
+
+**Day 8**
+
+:::
+
+::: {.panel}
+
+# Day 9 {.panel-name}
+
+**Day 9**
+
+:::
+
+::: {.panel}
+
+# Day 10 {.panel-name}
+
+**Day 10**
+
+:::
+
+::: {.panel}
+
+# Day 11 {.panel-name}
+
+**Day 11**
+
+:::
+
+::: {.panel}
+
+# Day 12 {.panel-name}
+
+**Day 12**
+
+:::
+
+::: {.panel}
+
+# Day 13 {.panel-name}
+
+**Day 13**
+
+:::
+
+::: {.panel}
+
+# Day 14 {.panel-name}
+
+**Day 14**
+
+:::
+
+::: {.panel}
+
+# Day 15 {.panel-name}
+
+**Day 15**
+
+:::
+
+::: {.panel}
+
+# Day 16 {.panel-name}
+
+**Day 16**
+
+:::
+
+::: {.panel}
+
+# Day 17 {.panel-name}
+
+**Day 17**
+
+:::
+
+::: {.panel}
+
+# Day 18 {.panel-name}
+
+**Day 18**
+
+:::
+
+::: {.panel}
+
+# Day 19 {.panel-name}
+
+**Day 19**
+
+:::
+
+::: {.panel}
+
+# Day 20 {.panel-name}
+
+**Day 20**
+
+:::
+
+::: {.panel}
+
+# Day 21 {.panel-name}
+
+**Day 21**
+
+:::
+
+::: {.panel}
+
+# Day 22 {.panel-name}
+
+**Day 22**
+
+:::
+
+::: {.panel}
+
+# Day 23 {.panel-name}
+
+**Day 23**
+
+:::
+
+::: {.panel}
+
+# Day 24 {.panel-name}
+
+**Day 24**
+
+:::
+
+::::

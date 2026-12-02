@@ -7,8 +7,8 @@ execute:
 ---
 
 ```{css}
-#| label: style
-#| echo: false
+/*| label: style */
+/*| echo: false */
 
 table, .table {
     max-width: 20%;
@@ -30,4 +30,4 @@ tbody, tfoot, tr, td, th {
 }
 ```
 
-[2024](2024.qmd) [2025](2025.qmd)
+[2024](2024.qmd) [2025](2025.qmd) [2026](2026.qmd)
