@@ -7,7 +7,7 @@ WITH combined AS (
 decoded AS (
     SELECT
         *,
-        CHR(value) AS string
+        CHR(value) AS value_str
     FROM combined
     WHERE
         (value BETWEEN 65 AND 90)
@@ -15,4 +15,4 @@ decoded AS (
         OR (value IN (32, 33, 44, 46))
 )
 
-SELECT STRING_AGG(string, '') FROM decoded;
+SELECT STRING_AGG(value_str, '') FROM decoded;
