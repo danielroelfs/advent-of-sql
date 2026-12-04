@@ -169,7 +169,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <style>#panelset_001_day-1 {color: #409327 !important;}
 #panelset_001_day-2 {color: #409327 !important;}
 #panelset_001_day-3 {color: #409327 !important;}
-#panelset_001_day-4 {color: #D63131 !important;}
+#panelset_001_day-4 {color: #409327 !important;}
 #panelset_001_day-5 {color: #D63131 !important;}
 #panelset_001_day-6 {color: #D63131 !important;}
 #panelset_001_day-7 {color: #D63131 !important;}
@@ -208,18 +208,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>                name
-1   Ember Puddingham
-2  Hollis Gingersnap
-3 Jolly Tinselbright
-4       Pip Woolsock
-5    Quill Evergreen
-6  Ribbon Hollyberry
-7   Rowan Gingersnap
-8     Sage Icicletoe</code></pre>
+<pre><code>           toy wishes
+1 Kaleidoscope     16
+2 Lantern kite     16
+3  Hobby horse     14</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>0.013 sec elapsed</code></pre>
+<pre><code>0.018 sec elapsed</code></pre>
 </div>
 </div>
 </section>
@@ -254,7 +249,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 15    New Zealand        3</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>0.002 sec elapsed</code></pre>
+<pre><code>0.001 sec elapsed</code></pre>
 </div>
 </div>
 </section>
@@ -274,18 +269,42 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>           toy wishes
-1 Kaleidoscope     16
-2 Lantern kite     16
-3  Hobby horse     14</code></pre>
+1 Lantern kite     22
+2 Kaleidoscope     20
+3  Hobby horse     18</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>0.019 sec elapsed</code></pre>
+<pre><code>0.001 sec elapsed</code></pre>
 </div>
 </div>
 </section>
 <section id="day-4" class="level1 panel-name panel">
 <h1 class="panel-name">Day 4</h1>
 <p><strong>Day 4</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>SELECT</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    ty.category,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">SUM</span>(ty.build_minutes) <span class="sc">/</span> <span class="fl">60.0</span> AS hours</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>FROM toys AS ty</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>INNER JOIN wishes AS wsh ON ty.id <span class="ot">=</span> wsh.toy_id</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>GROUP BY ty.category</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>ORDER BY <span class="fu">SUM</span>(ty.build_minutes) DESC;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>  category hours
+1  Science 127.9
+2  Outdoor 104.2
+3    Games  80.0
+4    Music  51.4
+5   Crafts  23.4
+6    Plush  17.8
+7    Books   9.0</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.001 sec elapsed</code></pre>
+</div>
+</div>
 </section>
 <section id="day-5" class="level1 panel-name panel">
 <h1 class="panel-name">Day 5</h1>
