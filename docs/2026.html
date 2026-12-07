@@ -172,7 +172,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 #panelset_001_day-4 {color: #409327 !important;}
 #panelset_001_day-5 {color: #409327 !important;}
 #panelset_001_day-6 {color: #409327 !important;}
-#panelset_001_day-7 {color: #D63131 !important;}
+#panelset_001_day-7 {color: #409327 !important;}
 #panelset_001_day-8 {color: #D63131 !important;}
 #panelset_001_day-9 {color: #D63131 !important;}
 #panelset_001_day-10 {color: #D63131 !important;}
@@ -382,6 +382,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="day-7" class="level1 panel-name panel">
 <h1 class="panel-name">Day 7</h1>
 <p><strong>Day 7</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>SELECT</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">DATE</span>(logged_at) AS night,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">COUNT</span>(<span class="sc">*</span>) AS entries</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>FROM nice_list_log</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>WHERE <span class="fu">TIME</span>(logged_at) BETWEEN <span class="st">'00:00:00'</span> AND <span class="st">'04:59:59'</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>GROUP BY night</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>ORDER BY night</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>       night entries
+1 2026-11-04       1
+2 2026-11-18       6
+3 2026-11-19       6
+4 2026-11-21       6
+5 2026-11-23       6
+6 2026-11-24       6</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.02 sec elapsed</code></pre>
+</div>
+</div>
 </section>
 <section id="day-8" class="level1 panel-name panel">
 <h1 class="panel-name">Day 8</h1>
