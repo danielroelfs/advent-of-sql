@@ -174,7 +174,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 #panelset_001_day-6 {color: #409327 !important;}
 #panelset_001_day-7 {color: #409327 !important;}
 #panelset_001_day-8 {color: #409327 !important;}
-#panelset_001_day-9 {color: #D63131 !important;}
+#panelset_001_day-9 {color: #409327 !important;}
 #panelset_001_day-10 {color: #D63131 !important;}
 #panelset_001_day-11 {color: #D63131 !important;}
 #panelset_001_day-12 {color: #D63131 !important;}
@@ -435,6 +435,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="day-9" class="level1 panel-name panel">
 <h1 class="panel-name">Day 9</h1>
 <p><strong>Day 9</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>SELECT</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    elv.name AS elf,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">COUNT</span>(<span class="sc">*</span>) AS entries</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>FROM nice_list_log AS nll</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>INNER JOIN elves AS elv ON nll.recorded_by <span class="ot">=</span> elv.id</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>INNER JOIN elf_leave AS el</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    ON</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>        nll.recorded_by <span class="ot">=</span> el.elf_id</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>        AND <span class="fu">DATE</span>(nll.logged_at) BETWEEN el.from_date AND el.to_date</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>GROUP BY elv.name</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>ORDER BY <span class="fu">COUNT</span>(<span class="sc">*</span>) DESC, elv.name;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>                  elf entries
+1  Holly Frostwhistle      10
+2 Juniper Plumpudding      10
+3    Sprig Jinglefoot      10</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.021 sec elapsed</code></pre>
+</div>
+</div>
 </section>
 <section id="day-10" class="level1 panel-name panel">
 <h1 class="panel-name">Day 10</h1>
