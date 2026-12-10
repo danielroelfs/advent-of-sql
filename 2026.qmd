@@ -294,7 +294,6 @@ toc()
 
 **Day 9**
 
-
 ```{bash}
 #| label: input-day09
 #| echo: false
@@ -326,6 +325,29 @@ toc()
 # Day 10 {.panel-name}
 
 **Day 10**
+
+```{bash}
+#| label: input-day10
+#| echo: false
+#| results: false
+
+sqlite3 ./2026/advent_of_sql_2026.sqlite < ./2026/day_10/input_day10.sql
+```
+
+```{r, code=readLines("./2026/day_10/query_day10.sql")}
+#| label: code-day10
+#| eval: false
+```
+
+```{r}
+#| label: day10
+#| echo: false
+#| cache: true
+
+tic()
+print(dbGetQuery(con, statement = read_file("./2026/day_10/query_day10.sql")))
+toc()
+```
 
 :::
 
