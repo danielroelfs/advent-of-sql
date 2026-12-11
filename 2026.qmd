@@ -357,6 +357,22 @@ toc()
 
 **Day 11**
 
+```{r, code=readLines("./2026/day_11/query_day11.sql")}
+#| label: code-day11
+#| eval: false
+```
+
+```{r}
+#| label: day11
+#| echo: false
+#| cache: true
+
+tic()
+print(dbGetQuery(con, statement = read_file("./2026/day_11/query_day11.sql")))
+toc()
+```
+
+
 :::
 
 ::: {.panel}

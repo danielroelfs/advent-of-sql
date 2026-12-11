@@ -176,7 +176,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 #panelset_001_day-8 {color: #409327 !important;}
 #panelset_001_day-9 {color: #409327 !important;}
 #panelset_001_day-10 {color: #409327 !important;}
-#panelset_001_day-11 {color: #D63131 !important;}
+#panelset_001_day-11 {color: #409327 !important;}
 #panelset_001_day-12 {color: #D63131 !important;}
 #panelset_001_day-13 {color: #D63131 !important;}
 #panelset_001_day-14 {color: #D63131 !important;}
@@ -274,7 +274,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 3  Hobby horse     18</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>0.002 sec elapsed</code></pre>
+<pre><code>0.001 sec elapsed</code></pre>
 </div>
 </div>
 </section>
@@ -375,7 +375,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 1       30</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>0.001 sec elapsed</code></pre>
+<pre><code>0.002 sec elapsed</code></pre>
 </div>
 </div>
 </section>
@@ -402,7 +402,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 6 2026-11-24       6</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>0.02 sec elapsed</code></pre>
+<pre><code>0.001 sec elapsed</code></pre>
 </div>
 </div>
 </section>
@@ -428,7 +428,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 4     Kip Circuitbell       1</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>0.02 sec elapsed</code></pre>
+<pre><code>0.002 sec elapsed</code></pre>
 </div>
 </div>
 </section>
@@ -456,7 +456,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 3    Sprig Jinglefoot      10</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>0.021 sec elapsed</code></pre>
+<pre><code>0.001 sec elapsed</code></pre>
 </div>
 </div>
 </section>
@@ -486,13 +486,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 8   Donner 1085</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>0.019 sec elapsed</code></pre>
+<pre><code>0.001 sec elapsed</code></pre>
 </div>
 </div>
 </section>
 <section id="day-11" class="level1 panel-name panel">
 <h1 class="panel-name">Day 11</h1>
 <p><strong>Day 11</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>SELECT</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    rnd.name AS reindeer,</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">MAX</span>(flgt.flown_on) AS last_flight</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>FROM flights AS flgt</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>INNER JOIN reindeer AS rnd ON flgt.reindeer_id <span class="ot">=</span> rnd.id</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>GROUP BY flgt.reindeer_id</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>HAVING <span class="fu">MAX</span>(flgt.flown_on) <span class="sc">&lt;</span> <span class="st">'2026-11-26'</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>ORDER BY rnd.name</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>  reindeer last_flight
+1    Comet  2026-11-23</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.002 sec elapsed</code></pre>
+</div>
+</div>
 </section>
 <section id="day-12" class="level1 panel-name panel">
 <h1 class="panel-name">Day 12</h1>
